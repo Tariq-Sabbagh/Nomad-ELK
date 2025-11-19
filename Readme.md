@@ -214,3 +214,36 @@ Time field: @timestamp
 Index pattern: filebeat-*
 
 Time field: @timestamp
+
+## 10. How to run everything after reboot (lab)
+
+Make sure Nomad is enabled:
+```bash 
+sudo systemctl enable --now nomad
+```
+re-run jobs:
+
+```bash
+cd ~/nomad-jobs
+
+nomad job run elasticsearch-simple.nomad
+nomad job run kibana.nomad
+nomad job run nginx-kibana.nomad
+nomad job run heartbeat.nomad
+nomad job run metricbeat.nomad
+nomad job run filebeat.nomad
+```
+Open Kibana:
+http://<PUBLIC_IP>:8888
+
+Then check:
+
+Data views in Stack Management → Data Views.
+
+Logs and metrics in Discover using:
+
+heartbeat-*
+
+metricbeat-*
+
+filebeat-*
