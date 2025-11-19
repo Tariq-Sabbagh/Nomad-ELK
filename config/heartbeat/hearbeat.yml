@@ -1,0 +1,28 @@
+heartbeat.monitors:
+  - type: http
+    id: elasticsearch-http
+    name: "Elasticsearch HTTP"
+    hosts: ["http://10.248.172.169:9200"]
+    schedule: '@every 10s'
+
+  - type: http
+    id: kibana-http
+    name: "Kibana HTTP"
+    hosts: ["http://10.248.172.169:5601"]
+    schedule: '@every 10s'
+
+  - type: http
+    id: nginx-kibana-http
+    name: "Nginx -> Kibana HTTP"
+    hosts: ["http://10.248.172.169:8888"]
+    schedule: '@every 10s'
+
+processors:
+  - add_observer_metadata: ~
+  - add_host_metadata: ~
+  - add_cloud_metadata: ~
+
+output.elasticsearch:
+  hosts: ["10.248.172.169:9200"]
+
+logging.level: info
