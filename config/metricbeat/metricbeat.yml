@@ -1,0 +1,21 @@
+metricbeat.modules:
+  - module: system
+    period: 10s
+    metricsets:
+      - cpu
+      - memory
+      - network
+      - load
+      - process
+      - diskio
+      - filesystem
+    processes: ['.*']
+
+processors:
+  - add_host_metadata: ~
+  - add_cloud_metadata: ~
+
+output.elasticsearch:
+  hosts: ["10.248.172.169:9200"]
+
+logging.level: info
