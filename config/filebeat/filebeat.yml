@@ -1,0 +1,21 @@
+filebeat.inputs:
+  - type: filestream
+    id: system-syslog
+    enabled: true
+    paths:
+      - /var/log/syslog
+
+  - type: filestream
+    id: system-auth
+    enabled: true
+    paths:
+      - /var/log/auth.log
+
+processors:
+  - add_host_metadata: ~
+  - add_cloud_metadata: ~
+
+output.elasticsearch:
+  hosts: ["10.248.172.169:9200"]
+
+logging.level: info
