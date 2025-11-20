@@ -10,8 +10,7 @@ The main goals:
 - Send all metrics and logs to the same Elasticsearch instance.
 - View data in Kibana using data views: `heartbeat-*`, `metricbeat-*`, `filebeat-*`.
 
-> Note: This is a **lab / PoC**, not production.  
-> Security (xpack) is disabled to keep the setup simple.
+> Note:  Security (xpack) is disabled to keep the setup simple.
 
 ---
 
